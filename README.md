@@ -54,9 +54,29 @@ return [
 PAYFORT_SANDBOX_MODE=true                     # Defines wether to activate the payfort sandbox enviroment or not.
 PAYFORT_MERCHANT_IDENTIFIER=test              # The payfort merchant account identifier
 PAYFORT_ACCESS_CODE=test                      # The payfort account access code
-PAYFORT_SHA_TYPE=sha256                       # The payfort account sha type. sha256/sha512
+PAYFORT_SHA_TYPE=sha256                       # The payfort account sha type. hmac-sha256/hmac-sha512/sha256/sha512
 PAYFORT_SHA_REQUEST_PHRASE=test               # The payfort account sha request phrase
 PAYFORT_SHA_RESPONSE_PHRASE=test              # The payfort account sha response phrase
+```
+
+### SHA type
+Payfort no longer accepts saving the plain SHA types in the security settings, you need to select an HMAC type and use phrases of 32 characters or more. The SHA type here must match the one selected in your payfort account:
+
+| Payfort account | `SHA_type`    |
+|-----------------|---------------|
+| HMAC-SHA256     | `hmac-sha256` |
+| HMAC-SHA512     | `hmac-sha512` |
+| SHA-256         | `sha256`      |
+| SHA-512         | `sha512`      |
+
+If your merchant accounts do not use the same type, you can add `SHA_type` to any merchant to override the global one:
+```php
+'merchants' => [
+    'default' => [
+        // ...
+        'SHA_type' => 'hmac-sha256',
+    ],
+],
 ```
 
 ## Usage

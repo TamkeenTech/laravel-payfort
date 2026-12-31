@@ -94,13 +94,30 @@ abstract class Payfort
             }
         }
 
-        if ($signType == 'request') {
-            $shaString = $this->merchant['SHA_request_phrase'] . $shaString . $this->merchant['SHA_request_phrase'];
-        } else {
-            $shaString = $this->merchant['SHA_response_phrase'] . $shaString . $this->merchant['SHA_response_phrase'];
+        $phrase = $signType == 'request' ?
+            $this->merchant['SHA_request_phrase'] :
+            $this->merchant['SHA_response_phrase'];
+
+        return $this->hashSignature($phrase . $shaString . $phrase, (string) $phrase);
+    }
+
+    /**
+     * Hash the signature string using the merchant SHA type,
+     * will use the global SHA type if the merchant does not define one.
+     *
+     * @param  string  $shaString
+     * @param  string  $phrase  used as the secret key for the HMAC types
+     * @return string
+     */
+    private function hashSignature(string $shaString, string $phrase): string
+    {
+        $type = strtolower($this->merchant['SHA_type'] ?? $this->SHA_type);
+
+        if (str_starts_with($type, 'hmac-')) {
+            return hash_hmac(substr($type, 5), $shaString, $phrase);
         }
 
-        return hash($this->SHA_type, $shaString);
+        return hash($type, $shaString);
     }
 
     /**
