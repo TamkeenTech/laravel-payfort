@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [v3.1.0] - 2026-12-31
 
 ### Added
 - Support for the HMAC signature types `hmac-sha256` and `hmac-sha512`.
